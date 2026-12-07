@@ -8,7 +8,7 @@ sidebarDepth: 3
 We provide support for Interactive Voice Response (IVR) and Intelligent Virtual Agent (IVA) systems by simulating real user interactions. This involves placing a call and interacting with your system using voice and DTMF inputs.
 
 ::: tip Important
-In this guide, we'll cover the specifics of testing IVR systems. For common concepts on how to test with Bespoken, refer to the [Test Page](/dashboard/test-page) article in the Dashboard section. We highly recommend reading that first.
+In this guide, we'll cover the Dashboard configuration for testing IVR systems. For common concepts on how to test with Bespoken, refer to the [Test Page](/dashboard/test-page) article in the Dashboard section. New to [automated IVR testing](https://bespoken.ai/blog/what-is-ivr-testing/)? Read our complete guide covering functional, conversational AI, load, and monitoring workflows, or explore the [Bespoken IVR Testing Platform](https://bespoken.ai/ivr-testing/).
 :::
 
 ## Approach

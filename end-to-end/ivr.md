@@ -1,9 +1,15 @@
 ---
-title: IVR Testing Guide
+title: IVR End-to-End Test Scripting Reference
+description: Technical YAML scripting and configuration reference for automating end-to-end IVR and IVA tests with Bespoken CLI ($DIAL, finishOnPhrase, DTMF, and speech recognition hints).
 permalink: /end-to-end/ivr/
 ---
 
-# Functional Testing for Interactive Voice Response systems
+# IVR End-to-End Test Scripting Reference
+
+::: tip Looking for an overview of automated IVR testing?
+This page is the technical YAML scripting reference for Bespoken CLI end-to-end IVR tests. For a broader overview of test types, metrics, load testing, and 24/7 monitoring, read our [complete automated IVR testing guide](https://bespoken.ai/blog/what-is-ivr-testing/) or explore the [Bespoken Automated IVR Testing Platform](https://bespoken.ai/ivr-testing/).
+:::
+
 We provide support for Interactive Voice Response (IVR) and Intelligent Virtual Agent (IVA) systems by leveraging Twilio to interact with them.
 
 Most of the features from our standard functional testing work as normal for this, but there are some special features that we will cover in this guide.

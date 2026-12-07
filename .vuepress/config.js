@@ -23,29 +23,38 @@ module.exports = {
         {
             name: 'dynamic-meta',
             extendPageData($page) {
-                console.info('page: ' + JSON.stringify($page.frontmatter, null, 2))
-                // Ensure $page.path is correct, and manually add base if needed for absolute URLs
-                const baseUrl = 'https://read.bespoken.ai'; // Get site base URL
-                // Ensure head array exists
+                const baseUrl = 'https://read.bespoken.ai';
                 if (!$page.frontmatter.head) {
                     $page.frontmatter.head = [];
                 }
-                
-                // Add Canonical URL
-                // $page.frontmatter.head.push([
-                // 'link',
-                // { rel: 'canonical', href: `${baseUrl}${$page.path}` }
-                // ]);
-                let canonicalUrl = baseUrl + $page.frontmatter.permalink
-                if (!canonicalUrl.endsWith('/')) {
-                    canonicalUrl = canonicalUrl + '/'
+
+                const rawPath = $page.frontmatter.permalink || $page.path || '/';
+                let normalizedPath = rawPath.startsWith('/') ? rawPath : '/' + rawPath;
+                if (!normalizedPath.endsWith('/') && !normalizedPath.endsWith('.html')) {
+                    normalizedPath += '/';
                 }
-                $page.frontmatter.canonicalUrl = canonicalUrl
-                
-                // Add Open Graph URL (example)
-                // $page.frontmatter.head.push([
-                //     'meta', { property: 'og:url', content: canonicalUrl }
-                // ]);
+                const canonicalUrl = baseUrl + normalizedPath;
+                $page.frontmatter.canonicalUrl = canonicalUrl;
+
+                const hasCanonical = $page.frontmatter.head.some(
+                    (item) => Array.isArray(item) && item[0] === 'link' && item[1] && item[1].rel === 'canonical'
+                );
+                if (!hasCanonical) {
+                    $page.frontmatter.head.push([
+                        'link',
+                        { rel: 'canonical', href: canonicalUrl }
+                    ]);
+                }
+
+                const hasOgUrl = $page.frontmatter.head.some(
+                    (item) => Array.isArray(item) && item[0] === 'meta' && item[1] && item[1].property === 'og:url'
+                );
+                if (!hasOgUrl) {
+                    $page.frontmatter.head.push([
+                        'meta',
+                        { property: 'og:url', content: canonicalUrl }
+                    ]);
+                }
             }
         }
     ],
