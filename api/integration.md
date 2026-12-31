@@ -70,7 +70,7 @@ The payload should look like this:
 
 **Example call with CURL**
 ```
-curl --location 'https://monolith.bespoken.io/api/integration?api-key=api-gSHR22xOIETAopGS8EufCX5M7TM2' \
+curl --location 'https://monolith.bespoken.io/api/integration?api-key=your-api-key' \
     --header 'Content-Type: application/json' \
     --data '{
         "credentials": {
